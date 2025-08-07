@@ -17,8 +17,9 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 # --- Configuração do Aplicativo Flask ---
 app = Flask(__name__)
-# Define o caminho do banco de dados SQLite
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///saas_dieta.db'
+# Define o caminho do banco de dados SQLite, usando um caminho gravável no Vercel.
+# Isso resolve o erro de permissão.
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////tmp/saas_dieta.db'
 app.config['SECRET_KEY'] = 'uma-chave-secreta-muito-segura-e-longa-para-a-sessao'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
