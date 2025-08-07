@@ -369,7 +369,9 @@ TEMPLATES = {
 # --- Cria o Banco de Dados na Primeira Execução ---
 # A função app.app_context() cria um contexto de aplicação
 # que é necessário para operações de banco de dados
-@app.before_first_request
-def create_tables():
-    db.create_all()
+with app.app_context():
+    # Verifica se o arquivo do banco de dados já existe antes de criá-lo.
+    # Isso evita erros de permissão em ambientes como o Vercel.
+    if not os.path.exists('/tmp/saas_dieta.db'):
+        db.create_all()
 
