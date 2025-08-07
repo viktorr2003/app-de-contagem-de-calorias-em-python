@@ -369,5 +369,7 @@ TEMPLATES = {
 # --- Cria o Banco de Dados na Primeira Execução ---
 # A função app.app_context() cria um contexto de aplicação
 # que é necessário para operações de banco de dados
-with app.app_context():
+@app.before_first_request
+def create_tables():
     db.create_all()
+
