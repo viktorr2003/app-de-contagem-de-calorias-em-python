@@ -1,16 +1,11 @@
 # coding=utf-8
 # -*- coding: utf-8 -*-
 """
-Este é um aplicativo web completo e autônomo para rastreamento de dieta e calorias,
-construído com Flask, Flask-SQLAlchemy, Flask-Login e Tailwind CSS.
+Este é o código da sua aplicação Flask, ajustado para ser executado
+como uma função serverless no Vercel.
 
-Instale as dependências:
-pip install Flask Flask-SQLAlchemy Flask-Login Werkzeug
-
-Como executar:
-1. Salve este código como 'app.py'.
-2. Execute o comando `python app.py` no terminal.
-3. Abra seu navegador em `http://127.0.0.1:5000`.
+O trecho `if __name__ == '__main__':` é removido para que o Vercel possa
+executar a aplicação corretamente.
 """
 
 import os
@@ -375,7 +370,3 @@ TEMPLATES = {
 # que é necessário para operações de banco de dados
 with app.app_context():
     db.create_all()
-
-# --- Executa o Aplicativo ---
-if __name__ == '__main__':
-    app.run(debug=True)
