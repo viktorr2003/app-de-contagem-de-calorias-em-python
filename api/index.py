@@ -17,9 +17,10 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 # --- Configuração do Aplicativo Flask ---
 app = Flask(__name__)
-# Define o caminho do banco de dados SQLite, usando um caminho gravável no Vercel.
-# Isso resolve o erro de permissão.
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////tmp/saas_dieta.db'
+# Define o caminho do banco de dados SQLite em memória.
+# Isso evita problemas de permissão em ambientes como o Vercel,
+# mas os dados não serão persistidos.
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///:memory:'
 app.config['SECRET_KEY'] = 'uma-chave-secreta-muito-segura-e-longa-para-a-sessao'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -366,12 +367,10 @@ TEMPLATES = {
 """,
 }
 
-# --- Cria o Banco de Dados na Primeira Execução ---
+# --- Cria o Banco de Dados na Primeira Requisição ---
 # A função app.app_context() cria um contexto de aplicação
 # que é necessário para operações de banco de dados
-with app.app_context():
-    # Verifica se o arquivo do banco de dados já existe antes de criá-lo.
-    # Isso evita erros de permissão em ambientes como o Vercel.
-    if not os.path.exists('/tmp/saas_dieta.db'):
-        db.create_all()
+@app.before_first_request
+def create_tables():
+    db.create_all()
 
